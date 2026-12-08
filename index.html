@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>design-directions 演示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f0ea; color: #1d211e; font: 16px/1.55 system-ui, sans-serif; }
+    main { width: min(1080px, calc(100% - 32px)); margin: 48px auto; }
+    h1 { margin: 0 0 24px; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.04em; }
+    .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 20px; }
+    a { display: block; padding: 16px; border: 1px solid #d2cfc4; border-radius: 10px; background: #fff; color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    img { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>design-directions 演示</h1>
+    <div class="demos">
+      <a href="./demos/fieldwork/">
+        <h2>Fieldwork · 城市漫步活动页</h2>
+        <img src="./demos/fieldwork/comparison.webp" alt="活动页的四种设计方向">
+      </a>
+      <a href="./demos/tempo/">
+        <h2>Tempo · 专注计时器</h2>
+        <img src="./demos/tempo/comparison.webp" alt="专注计时器的四种设计方向">
+      </a>
+    </div>
+  </main>
+</body>
+</html>

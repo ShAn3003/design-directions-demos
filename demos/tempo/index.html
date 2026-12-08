@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo · 设计方向对比</title>
+<!--
+  对比页模板。复制到预览目录，命名为 index.html，和各个预览文件放在一起，
+  再把下面 DIRECTIONS 里的四项改成实际的方向。
+  预览文件按相对路径加载，所以这个页面必须和预览文件留在同一个目录。
+  双击打开看不到预览时，在预览目录里运行
+    python3 -m http.server 8000
+  然后用浏览器打开 http://127.0.0.1:8000/index.html
+-->
+<style>
+  :root { --ink: #1c1c1c; --muted: #6a6a6a; --line: #e2e2e2; --paper: #f6f6f4; --accent: #1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: rgba(246, 246, 244, 0.96); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  h1 span { margin-left: 8px; color: var(--muted); font-weight: 400; }
+  .switch { display: flex; gap: 6px; }
+  button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; padding: 20px 24px 8px; }
+  article { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  article[data-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18); }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+  .letter { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
+  .name { font-weight: 600; }
+  .note { margin: 2px 0 0 34px; color: var(--muted); font-size: 13px; }
+  .pick { flex: none; min-height: 44px; }
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+  .preview-link { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
+  .switch button { min-height: 44px; }
+  @media (max-width: 520px) {
+    header, main { padding-inline: 12px; }
+    .head { flex-direction: column; }
+    .card-actions { justify-content: flex-start; }
+  }
+  article[data-selected="true"] .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .viewport { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #ececea; }
+  .viewport iframe { position: absolute; top: 0; border: 0; background: #fff; transform-origin: top left; }
+  .tip { margin: 0; padding: 4px 24px 24px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tempo · 设计方向对比</h1>
+  <div class="switch">
+    <button type="button" data-width="desktop" aria-pressed="true">桌面宽度</button>
+    <button type="button" data-width="mobile" aria-pressed="false">手机宽度</button>
+  </div>
+</header>
+<main id="grid"></main>
+<p class="tip">在预览框内滚动可查看完整页面。“选这个”会复制你的选择。</p>
+<script>
+  // letter 是给用户回复用的字母，file 是同目录下预览文件的文件名，
+  // note 用一句大白话写这个方向给人的感觉。
+  const DIRECTIONS = [
+  {
+    "letter": "A",
+    "file": "a.html",
+    "name": "深色精密",
+    "note": "把数字与开始按钮放在一个低干扰的深色面板里。"
+  },
+  {
+    "letter": "B",
+    "file": "b.html",
+    "name": "安静文档",
+    "note": "像桌上一页白纸，时间和记录从左到右读下去。"
+  },
+  {
+    "letter": "C",
+    "file": "c.html",
+    "name": "技术面板",
+    "note": "窄刻度、直线和等宽数字，像一台计时仪器。"
+  },
+  {
+    "letter": "D",
+    "file": "d.html",
+    "name": "薄荷活力",
+    "note": "薄荷色大面和黑色圆角按钮，轻巧又醒目。"
+  }
+];
+
+  const SIZES = {
+    desktop: { width: 1280, height: 800 },
+    mobile: { width: 390, height: 844 },
+  };
+  let currentWidth = "desktop";
+
+  const grid = document.getElementById("grid");
+
+  for (const direction of DIRECTIONS) {
+    const article = document.createElement("article");
+    article.innerHTML = `
+      <div class="head">
+        <div>
+          <div><span class="letter">${direction.letter}</span><span class="name">${direction.name}</span></div>
+          <p class="note">${direction.note}</p>
+        </div>
+        <div class="card-actions"><a class="preview-link" href="${direction.file}">单独打开</a><button class="pick" type="button">选这个</button></div>
+      </div>
+      <div class="viewport"><iframe src="${direction.file}" title="${direction.name}"></iframe></div>`;
+    article.querySelector(".pick").addEventListener("click", () => choose(article, direction));
+    grid.appendChild(article);
+  }
+
+  // 把选中的结果复制成一句话，用户粘贴回对话即可。
+  async function choose(article, direction) {
+    for (const other of grid.children) other.dataset.selected = "false";
+    article.dataset.selected = "true";
+    const message = `我选 ${direction.letter}：${direction.name}`;
+    const button = article.querySelector(".pick");
+    try {
+      await navigator.clipboard.writeText(message);
+      button.textContent = "已复制";
+      setTimeout(() => { button.textContent = "选这个"; }, 1600);
+    } catch {
+      window.prompt("复制下面这句话，粘贴回对话", message);
+    }
+  }
+
+  // 预览按真实像素渲染，再整体缩放到卡片宽度。手机宽度下只缩小、不放大。
+  function layout() {
+    const size = SIZES[currentWidth];
+    for (const article of grid.children) {
+      const frame = article.querySelector(".viewport");
+      const iframe = frame.querySelector("iframe");
+      const available = frame.clientWidth;
+      const fit = available / size.width;
+      const scale = currentWidth === "mobile" ? Math.min(1, fit) : fit;
+      iframe.style.width = `${size.width}px`;
+      iframe.style.height = `${size.height}px`;
+      iframe.style.left = `${(available - size.width * scale) / 2}px`;
+      iframe.style.transform = `scale(${scale})`;
+      frame.style.height = `${size.height * scale}px`;
+    }
+  }
+
+  for (const button of document.querySelectorAll("[data-width]")) {
+    button.addEventListener("click", () => {
+      currentWidth = button.dataset.width;
+      for (const other of document.querySelectorAll("[data-width]")) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      layout();
+    });
+  }
+
+  window.addEventListener("resize", layout);
+  layout();
+</script>
+</body>
+</html>

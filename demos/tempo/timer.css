@@ -1,0 +1,114 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 16px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #171717; background: #fff; }
+.shell { width: min(1040px, calc(100% - 72px)); margin-inline: auto; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { line-height: 1.06; }
+.site-header { border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.site-header .shell { display: flex; align-items: center; min-height: 62px; }
+.brand { color: inherit; font-size: 1.28rem; font-weight: 760; letter-spacing: -.04em; text-decoration: none; }
+.workspace { padding-block: 56px; }
+.heading p { margin-top: 10px; }
+.interface { display: grid; gap: 24px; margin-top: 30px; }
+.timer, .today { min-width: 0; }
+.timer-modes, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 44px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-weight: 640; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #1684e5; outline-offset: 3px; }
+button:hover { text-decoration: underline; }
+button[aria-pressed="true"] { color: #fff; background: #222; border-color: #222; }
+.primary { min-width: 110px; color: #fff; background: #222; border-color: #222; }
+.clock { display: grid; gap: 10px; margin-block: 24px; }
+#time { display: block; font-variant-numeric: tabular-nums; font-size: clamp(4rem, 11vw, 8rem); letter-spacing: -.06em; line-height: .95; }
+progress { display: block; width: min(100%, 350px); height: 5px; overflow: hidden; appearance: none; border: 0; border-radius: 3px; color: currentColor; background: color-mix(in srgb, currentColor 18%, transparent); }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: currentColor; }
+progress::-moz-progress-bar { background: currentColor; }
+.today h2 { font-size: 1.2rem; }
+.today dl { display: grid; gap: 12px; margin-top: 12px; }
+.today dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.today dt { font-size: .875rem; }
+.today dd { font-weight: 680; white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 36px); }
+  .workspace { padding-block: 32px; }
+  .interface { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+}
+
+/* A · Linear-inspired focus pane */
+body.a { color-scheme: dark; background: #010102; color: #f7f8f8; }
+body.a .heading { text-align: center; }
+body.a h1 { font-size: clamp(44px, 6.5vw, 78px); font-weight: 610; letter-spacing: -.074em; }
+body.a .heading p, body.a dt { color: #b9bec8; }
+body.a .interface { width: min(100%, 600px); margin-inline: auto; gap: 12px; }
+body.a .timer { display: grid; justify-items: center; padding: 34px 24px; border: 1px solid #23252a; border-radius: 16px; background: #0f1011; }
+body.a .timer-modes { padding: 3px; border: 1px solid #23252a; border-radius: 9px; background: #010102; }
+body.a .timer-modes button { border: 0; border-radius: 6px; color: #d0d6e0; }
+body.a .timer-modes button[aria-pressed="true"] { background: #23252a; color: #fff; }
+body.a .clock { width: min(100%, 350px); text-align: center; }
+body.a #time { color: #f2f3ff; letter-spacing: .03em; }
+body.a progress {
+  color: #828fff;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #5e6ad2 55%, transparent);
+}
+body.a .primary { background: #5e62c8; border-color: #5e62c8; color: #fff; }
+body.a .secondary { border-color: #34343a; }
+body.a .today { border: 1px solid #23252a; border-radius: 12px; padding: 16px 20px; }
+body.a .today dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+
+/* B · Notion-inspired reading surface */
+body.b { color: #0a1530; background: #fcfaf6; }
+body.b .workspace, body.b .site-header .shell { width: min(790px, calc(100% - 72px)); }
+body.b .brand, body.b h1, body.b h2 { font-family: "Instrument Serif", Georgia, serif; }
+body.b h1 { font-weight: 400; font-size: clamp(51px, 8vw, 92px); letter-spacing: -.065em; }
+body.b .heading p { color: #55545f; }
+body.b .interface { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "timer today"; gap: 0; border: 1px solid #dfd9cf; background: #fff; }
+body.b .timer { grid-area: timer; padding: 28px 34px; border-right: 1px solid #dfd9cf; }
+body.b .timer-modes button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+body.b .timer-modes button[aria-pressed="true"] { background: transparent; color: #5645d4; border-bottom-color: #5645d4; }
+body.b #time { font-family: "Instrument Serif", Georgia, serif; }
+body.b progress { color: #5645d4; }
+body.b .primary { border-color: #5645d4; border-radius: 999px; background: #5645d4; }
+body.b .secondary { border-color: #dfd9cf; }
+body.b .today { grid-area: today; padding: 30px 24px; background: #f5f0fb; }
+body.b .today dl { gap: 0; }
+body.b .today dl div { padding-block: 10px; border-bottom: 1px solid #ded3e9; }
+
+/* C · Together AI-inspired utility */
+body.c { color: #010120; background: #f7f7ff; font-family: "Geist", "Helvetica Neue", sans-serif; }
+body.c .site-header { background: #010120; color: #fff; }
+body.c h1 { font-size: clamp(46px, 7vw, 83px); letter-spacing: -.07em; font-weight: 620; }
+body.c .interface { padding: 0; gap: 0; border: 1px solid #010120; grid-template-columns: minmax(0, 1.84fr) minmax(0, 1fr); box-shadow: 7px 7px 0 #bdbbff; }
+body.c .timer { padding: 32px; background: #fff; }
+body.c .timer-modes, body.c .today dt, body.c .timer-modes button, body.c .actions button { font-family: "IBM Plex Mono", monospace; font-size: .82rem; }
+body.c .clock { padding-block: 14px; margin-block: 16px; border-block: 1px dashed #7980a3; }
+body.c #time { font-family: "IBM Plex Mono", monospace; letter-spacing: -.10em; }
+body.c progress { color: #3026a0; background: #e0dfff; }
+body.c button { border-radius: 0; }
+body.c .primary, body.c button[aria-pressed="true"] { border-color: #010120; background: #010120; }
+body.c .today { padding: 32px 24px; border-left: 1px solid #010120; background: #c8f6f9; }
+body.c .today dl div { padding-block: 8px; border-bottom: 1px solid #010120; }
+
+/* D · Jobright-inspired mint */
+body.d { background: #ecffe0; color: #000; }
+body.d .site-header { background: #fff; }
+body.d h1 { font: 790 clamp(49px, 8vw, 104px)/.93 "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif; letter-spacing: -.074em; }
+body.d .interface { grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); align-items: end; gap: 18px; }
+body.d .timer { padding: 28px 32px 34px; border: 1px solid #111; border-radius: 28px 28px 28px 6px; background: #00f0a0; }
+body.d #time { font: 790 clamp(62px, 12vw, 142px)/.91 "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif; letter-spacing: -.074em; font-variant-numeric: tabular-nums; }
+body.d button { border-radius: 999px; }
+body.d button[aria-pressed="true"] { background: #ecffe0; color: #000; border: 1px solid #000; }
+body.d .primary { background: #000; color: #fff; }
+body.d .today { padding: 28px; border: 1px solid #111; border-radius: 24px 24px 6px 24px; background: #fff; }
+body.d .today dl div { border-bottom: 1px solid #d1d8d0; padding-block: 8px; }
+
+@media (max-width: 650px) {
+  body.a .today dl { grid-template-columns: 1fr; }
+  body.a .timer, body.b .timer, body.c .timer, body.d .timer { padding: 23px 18px; }
+  body.b .workspace, body.b .site-header .shell { width: calc(100% - 36px); }
+  body.b .interface, body.c .interface, body.d .interface { grid-template-columns: minmax(0, 1fr); }
+  body.b .interface { grid-template-areas: "timer" "today"; }
+  body.b .timer, body.c .today { border-inline: 0; }
+  body.b .today, body.c .today { border-top: 1px solid #b2acc5; }
+  body.d .today { padding: 18px; }
+}

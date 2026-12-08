@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Warehouse Walk · Fieldwork</title>
+  <link rel="stylesheet" href="event.css">
+</head>
+<body class="d">
+  <header class="site-header">
+    <div class="shell nav">
+      <a href="#main" class="brand">Fieldwork</a>
+      <nav aria-label="On this page"><a href="#route">The route</a><a href="#details">Walk details</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="walk">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="kicker">West Quay · Guided architecture walk</p>
+          <h1 id="walk">The Warehouse Walk</h1>
+          <p class="intro">An architecture walk through the brick warehouses, narrow lanes, and working edges of the old waterfront.</p>
+          <dl class="facts">
+            <div><dt>Saturday, 16 January 2027</dt><dd>14:00–15:30</dd></div>
+            <div><dt>£18 per person</dt><dd>12 places</dd></div>
+          </dl>
+          <a class="action" href="#details">Walk details <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/waterfront.webp" width="1536" height="1024" alt="Brick warehouses lining a cobbled waterfront lane">
+          <figcaption>The old waterfront, West Quay</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="route" id="route" aria-labelledby="route-title">
+      <div class="shell">
+        <h2 id="route-title">The route</h2>
+        <ol class="stops">
+          <li><div><h3>West Quay</h3><p>Meet by the old loading gates.</p></div></li>
+          <li><div><h3>Foundry Lane</h3><p>Read the clues left in brick, iron, and stone.</p></div></li>
+          <li><div><h3>Old Basin</h3><p>End on the water beside the original dock wall.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="details" id="details" aria-labelledby="details-title">
+      <div class="shell">
+        <h2 id="details-title">Walk details</h2>
+        <p>Bring comfortable shoes. The route is 2 km and includes uneven cobblestones.</p>
+        <button class="action" type="button" id="reserve">Preview reservation</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell">Fieldwork · Fictional event</div></footer>
+  <dialog id="reservation" aria-labelledby="reservation-title">
+    <form method="dialog">
+      <h2 id="reservation-title">Preview reservation</h2>
+      <p>This event is fictional. Reservations are unavailable.</p>
+      <button class="action" autofocus>Close</button>
+    </form>
+  </dialog>
+  <script>
+    const reservation = document.querySelector('#reservation');
+    document.querySelector('#reserve').addEventListener('click', () => reservation.showModal());
+  </script>
+</body>
+</html>

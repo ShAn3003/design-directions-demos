@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus timer · Tempo</title>
+  <link rel="stylesheet" href="timer.css">
+  <script src="clock.js" defer></script>
+</head>
+<body class="a">
+  <header class="site-header"><div class="shell"><a href="#main" class="brand">Tempo</a></div></header>
+  <main class="shell workspace" id="main">
+    <section class="heading" aria-labelledby="title">
+      <h1 id="title">Focus timer</h1>
+      <p>One block at a time.</p>
+    </section>
+    <div class="interface">
+      <section class="timer" aria-label="Timer">
+        <div class="timer-modes" role="group" aria-label="Duration">
+          <button type="button" data-mode="focus" aria-pressed="true">Focus</button>
+          <button type="button" data-mode="break" aria-pressed="false">Break</button>
+        </div>
+        <div class="clock">
+          <span id="time" role="timer">25:00</span>
+          <progress id="progress" aria-label="Time elapsed" value="0" max="1"></progress>
+        </div>
+        <div class="actions">
+          <button class="primary" id="toggle" type="button">Start</button>
+          <button class="secondary" id="reset" type="button">Reset</button>
+        </div>
+        <p id="status" class="visually-hidden" role="status"></p>
+      </section>
+      <aside class="today" aria-labelledby="today-title">
+        <h2 id="today-title">Today</h2>
+        <dl>
+          <div><dt>Focus sessions</dt><dd id="focus-sessions">0</dd></div>
+          <div><dt>Focus time</dt><dd id="focus-time">0 min</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
